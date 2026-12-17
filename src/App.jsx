@@ -1,5 +1,6 @@
-import React, {useEffect, useState} from 'react';
-import {Routes, Route} from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import Home from "./page/Home.jsx";
 import Projects from "./page/Projects.jsx";
 import Contact from "./page/Contact.jsx";
@@ -8,13 +9,14 @@ import Navbar from "./component/Navbar.jsx";
 import LoadingPage from "./page/LoadingPage.jsx";
 
 const App = () => {
-    const [theme, setTheme] = useState("light");
+    const [theme, setTheme] = useState("dark");
+    const location = useLocation();
+
     useEffect(() => {
         const savedTheme = localStorage.getItem("theme");
-        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
         if (savedTheme) {
             setTheme(savedTheme);
-        } else if (systemTheme) {
+        } else {
             setTheme("dark");
         }
     }, []);
@@ -23,48 +25,62 @@ const App = () => {
         const html = document.documentElement;
         html.setAttribute('data-theme', theme);
         localStorage.setItem("theme", theme);
-    }, [theme])
-
-    const toggleLightTheme = () => {
-        setTheme("light");
-    }
-
-    const toggleDarkTheme = () => {
-        setTheme("dark");
-    }
-
+    }, [theme]);
 
     return (
-        <div className={"bg-white dark:bg-zinc-900 overflow-y-hidden dark"}>
-    <LoadingPage />
-            <div
-                className={'absolute flex flex-row gap-10 rotate-270 bottom-22 -left-12'}
-            >
+        <div className="min-h-screen bg-zinc-50 dark:bg-[#0a0a0b] text-zinc-900 dark:text-zinc-100 p-4 sm:p-6 md:p-8 flex flex-col">
+            <LoadingPage />
 
+            {/* Vertical Theme Switcher */}
+            <div className="fixed left-1 sm:left-2.5 bottom-12 z-20 flex flex-row gap-6 -rotate-90 origin-bottom-left">
                 <button
-                    onClick={toggleDarkTheme}
-                    aria-label={`dark`}
+                    onClick={() => setTheme("dark")}
+                    aria-label="Dark theme"
+                    className={`font-share text-xs tracking-widest uppercase transition-colors cursor-pointer ${
+                        theme === "dark"
+                            ? "text-zinc-900 dark:text-zinc-100 font-bold"
+                            : "text-zinc-400 dark:text-zinc-600 hover:text-zinc-700 dark:hover:text-zinc-300"
+                    }`}
                 >
-                    <span className={"text-gray-700  hover:text-gray-400 cursor-pointer dark:hover:text-gray-800 transition-all text-sm font-bold font-share tracking-wider dark:text-white"}>Dark</span>
+                    Dark
                 </button>
                 <button
-                    onClick={toggleLightTheme}
-                    aria-label={`light`}
+                    onClick={() => setTheme("light")}
+                    aria-label="Light theme"
+                    className={`font-share text-xs tracking-widest uppercase transition-colors cursor-pointer ${
+                        theme === "light"
+                            ? "text-zinc-900 dark:text-zinc-100 font-bold"
+                            : "text-zinc-400 dark:text-zinc-600 hover:text-zinc-700 dark:hover:text-zinc-300"
+                    }`}
                 >
-                    <span className={"text-gray-700  hover:text-gray-400 cursor-pointer dark:hover:text-gray-800 transition-all text-sm font-bold font-share tracking-wider dark:text-white"}>light</span>
+                    Light
                 </button>
+            </div>
 
-            </div>
-            <div
-                className={"border bg-zinc-300/20 relative m-5 dark:bg-zinc-900 border-slate-400 h-[94vh] p-2 select-none   "}>
-                <Navbar/>
-                <Routes>
-                    <Route path={"/"} element={<Home/>}/>
-                    <Route path={"/projects"} element={<Projects/>}/>
-                    <Route path={"/contact"} element={<Contact/>}/>
-                    <Route path={"/info"} element={<Info/>}/>
-                </Routes>
-            </div>
+            {/* Editorial Frame */}
+            <main className="relative flex-1 border border-zinc-300 dark:border-zinc-800/90 bg-white/60 dark:bg-[#0e0e10]/80 p-6 sm:p-10 md:p-12 flex flex-col justify-between gap-12 select-none overflow-hidden">
+                <Navbar />
+
+                <div className="flex-1 flex flex-col justify-end">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={location.pathname}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className="w-full"
+                        >
+                            <Routes location={location}>
+                                <Route path="/" element={<Home />} />
+                                <Route path="/projects" element={<Projects />} />
+                                <Route path="/contact" element={<Contact />} />
+                                <Route path="/info" element={<Info />} />
+                            </Routes>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </main>
         </div>
     );
 };

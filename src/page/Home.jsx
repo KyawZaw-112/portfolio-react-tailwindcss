@@ -2,12 +2,13 @@ import React from 'react';
 
 const Home = () => {
     return (
-        <div
-            style={{
-                lineHeight: "25px"
-            }}
-            className={"w-1/3 md:w-1/4 xl:w-1/6  dark:text-white dark-bg-gray-700 absolute right-0 md:px-3 bottom-0 font-share font-black text-sm"}>
-          Born in 2001, <br/> in Yangon, Myanmar. <br/> I believe <br/> web design <br/> can be more <br/> diverse and inspiring. <br/> With a mission <br/> to present <br/> the possibilities <br/> of web design, <br/> I am pursuing <br/> new expressions <br/> through experiments <br/> and thought.
+        <div className="flex justify-end w-full">
+            <p className="max-w-xs sm:max-w-sm font-share text-xs sm:text-sm leading-relaxed tracking-wide text-zinc-600 dark:text-zinc-300 text-left sm:text-right">
+                Born in 2001, in Yangon, Myanmar. I believe web design can be more
+                diverse and inspiring. With a mission to present the possibilities
+                of web design, I am pursuing new expressions through experiments and
+                thought.
+            </p>
         </div>
     );
 };

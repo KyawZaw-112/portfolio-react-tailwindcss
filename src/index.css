@@ -1,24 +1,28 @@
 @import "tailwindcss";
-/*@custom-variant dark (&:where(.dark, .dark *));*/
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-@theme{
-    --font-share: "Share Tech Mono", monospace;
-    --font-raleway: "Raleway", sans-serif;
-}
 
 @font-face {
     font-family: 'neue';
-    src: url('./assets/PPNeueMontrealMono-Thin.otf');
+    src: url('./assets/PPNeueMontrealMono-Thin.otf') format('opentype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-share: "Share Tech Mono", monospace;
+    --font-raleway: "Raleway", sans-serif;
+    --font-neue: "neue", monospace;
 }
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {
     html {
-        @apply transition-colors duration-300;
+        @apply transition-colors duration-300 antialiased;
     }
     body {
-        @apply bg-white dark:bg-gray-900 text-black dark:text-white
+        @apply bg-zinc-50 dark:bg-[#0a0a0b] text-zinc-900 dark:text-zinc-100 selection:bg-zinc-900 selection:text-zinc-50 dark:selection:bg-zinc-100 dark:selection:text-zinc-950;
     }
 }
