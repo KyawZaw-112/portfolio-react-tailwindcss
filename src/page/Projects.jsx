@@ -4,7 +4,7 @@ import {Link} from "react-router-dom";
 const Projects = () => {
     return (
         <section className={" absolute right-2 bottom-2 flex flex-col gap-5"}>
-            <a target={"_blank"} className={"flex flex-col gap-5"} href="https://www.integrated-builder.com/">
+            <a target={"_blank"} className={"flex flex-col gap-5"} href="https://kyawzaw-112.github.io/Integrated-builder/">
                 <h1 className={"text-4xl  dark:text-white font-neue tracking-widest font-thin  hover:text-gray-400 dark:hover:text-gray-800 transition-all"}>Integrated Builder</h1>
                 <p className={"dark:text-white lg:text-right font-raleway text-sm font-bold"}>24.4.2025 / Design & Dev</p>
             </a>
